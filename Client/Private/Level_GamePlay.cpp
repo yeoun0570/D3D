@@ -11,6 +11,9 @@ CLevel_GamePlay::CLevel_GamePlay(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Devi
 
 HRESULT CLevel_GamePlay::Initialize()
 {
+    if (FAILED(Ready_Lights()))
+        return E_FAIL;
+
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
         
@@ -33,6 +36,19 @@ HRESULT CLevel_GamePlay::Render()
 	return S_OK;
 }
 
+HRESULT CLevel_GamePlay::Ready_Lights()
+{
+    LIGHT_DESC      LightDesc{
+        .vDirection = float4_t(1.f, -1.f, 1.f, 0.f),
+        .vDiffuse = float4_t(1.f, 0.f, 0.f, 1.f), 
+    };
+
+    if (FAILED(CGameInstance::Get().Add_Light(LIGHT::DIRECTIONAL, LightDesc)))
+        return E_FAIL;
+
+    return S_OK;
+}
+
 HRESULT CLevel_GamePlay::Ready_Layer_Camera(const wstring_t& strLayerTag)
 {
     CCamera_Free::CAMERA_FREE_DESC       CameraFreeDesc{};
@@ -42,7 +58,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const wstring_t& strLayerTag)
     CameraFreeDesc.fNear = 0.1f;
     CameraFreeDesc.fFar = 1000.f;
     CameraFreeDesc.fMouseSensor = 0.05f;
-    CameraFreeDesc.fSpeedPerSec = 40.f;
+    CameraFreeDesc.fSpeedPerSec = 20.f;
     CameraFreeDesc.fRotationDegreePerSec = 180.f;
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Camera_Free"),

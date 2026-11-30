@@ -13,6 +13,17 @@ namespace Engine
 		uint32_t		iNumLevels;
 	}ENGINE_DESC;
 
+	typedef struct tagLightDesc
+	{
+		XMFLOAT4		vDirection;
+		XMFLOAT4		vPosition;
+		XMFLOAT4		vRange;
+
+		XMFLOAT4		vDiffuse;
+		XMFLOAT4		vAmbient;
+		XMFLOAT4		vSpecular;
+	}LIGHT_DESC;
+
 	typedef struct tagPipelineDesc
 	{
 		XMFLOAT4X4		OrthoTransformMatrix[ETOUI(D3DTS::END)];

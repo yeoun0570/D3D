@@ -11,6 +11,7 @@
 #include "Timer_Manager.h"
 #include "VIBuffer_Rect.h"
 #include "Level_Manager.h"
+#include "Light_Manager.h"
 #include "Graphic_Device.h"
 #include "Object_Manager.h"
 #include "ConstantBuffer.h"
@@ -82,6 +83,12 @@ public:
 	int32_t Get_DIMouseMove(DIMM eMouseState);
 #pragma endregion
 
+#pragma region LIGHT_MANAGER
+	HRESULT Add_Light(LIGHT eType, const LIGHT_DESC& LightDesc);
+	HRESULT Bind_Light_VertexShader(uint32_t iIndex, uint32_t iSlot);
+	HRESULT Bind_Light_PixelShader(uint32_t iIndex, uint32_t iSlot);
+#pragma endregion
+
 
 private:
 	unique_ptr<CTimer_Manager>				m_pTimer_Manager = { nullptr };
@@ -93,6 +100,9 @@ private:
 	unique_ptr<CPipeline>					m_pPipeline = { nullptr };
 	unique_ptr<CSampler_Manager>			m_pSampler_Manager = { nullptr };
 	unique_ptr<CInput_Device>				m_pInput_Device = { nullptr };
+	unique_ptr<CLight_Manager>				m_pLight_Manager = { nullptr };
+
+
 
 	
 

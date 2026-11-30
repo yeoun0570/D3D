@@ -162,6 +162,8 @@
     <ClInclude Include="public\Layer.h" />
     <ClInclude Include="public\Level.h" />
     <ClInclude Include="public\Level_Manager.h" />
+    <ClInclude Include="Public\Light.h" />
+    <ClInclude Include="Public\Light_Manager.h" />
     <ClInclude Include="Public\Object_Manager.h" />
     <ClInclude Include="public\Pipeline.h" />
     <ClInclude Include="Public\PixelShader.h" />
@@ -192,6 +194,8 @@
     <ClCompile Include="Private\Layer.cpp" />
     <ClCompile Include="private\Level.cpp" />
     <ClCompile Include="private\Level_Manager.cpp" />
+    <ClCompile Include="Private\Light.cpp" />
+    <ClCompile Include="Private\Light_Manager.cpp" />
     <ClCompile Include="Private\Object_Manager.cpp" />
     <ClCompile Include="private\Pipeline.cpp" />
     <ClCompile Include="Private\PixelShader.cpp" />
