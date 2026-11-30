@@ -49,6 +49,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, _Out_ Co
     if (nullptr == m_pSampler_Manager)
         return E_FAIL;
 
+    m_pLight_Manager = CLight_Manager::Create(pDevice, pContext);
+    if (nullptr == m_pLight_Manager)
+        return E_FAIL;
+
     return S_OK;
 }
 
@@ -73,9 +77,9 @@ HRESULT CGameInstance::Draw_Begin(const float4_t* pClearColor)
     if (FAILED(m_pPipeline->Bind_VertexShader(ETOUI(V_SLOT::FRAME))))
         return E_FAIL;
 
-    if (FAILED(m_pSampler_Manager->Bind_PixelShader(g_strLinearSamplerTag, ETOUI(P_SLOT::LINEAR_SAMPLER))))
+    if (FAILED(m_pSampler_Manager->Bind_PixelShader(g_strLinearSamplerTag, ETOUI(P_SAMPLER_SLOT::LINEAR_SAMPLER))))
         return E_FAIL;
-    if (FAILED(m_pSampler_Manager->Bind_PixelShader(g_strPointSamplerTag, ETOUI(P_SLOT::POINT_SAMPLER))))
+    if (FAILED(m_pSampler_Manager->Bind_PixelShader(g_strPointSamplerTag, ETOUI(P_SAMPLER_SLOT::POINT_SAMPLER))))
         return E_FAIL;
 
 
@@ -210,10 +214,6 @@ HRESULT CGameInstance::Bind_PixelShader_Sampler(const wstring_t& strSamplerTag, 
     return m_pSampler_Manager->Bind_PixelShader(strSamplerTag, iSlot);
 }
 
-#pragma endregion
-
-#pragma region INPUT_DEVICE
-
 int8_t CGameInstance::Get_DIKeyState(uint8_t byKeyID)
 {
     return m_pInput_Device->Get_DIKeyState(byKeyID);
@@ -228,11 +228,31 @@ int32_t CGameInstance::Get_DIMouseMove(DIMM eMouseState)
 {
     return m_pInput_Device->Get_DIMouseMove(eMouseState);
 }
+#pragma endregion
+
+#pragma region LIGHT_MANAGER
+HRESULT CGameInstance::Add_Light(LIGHT eType, const LIGHT_DESC& LightDesc)
+{
+    return m_pLight_Manager->Add_Light(eType, LightDesc);
+}
+
+HRESULT CGameInstance::Bind_Light_VertexShader(uint32_t iIndex, uint32_t iSlot)
+{
+    return m_pLight_Manager->Bind_VertexShader(iIndex, iSlot);
+}
+
+HRESULT CGameInstance::Bind_Light_PixelShader(uint32_t iIndex, uint32_t iSlot)
+{
+    return m_pLight_Manager->Bind_PixelShader(iIndex, iSlot);
+}
+
 
 #pragma endregion
 
 void CGameInstance::Release_Engine()
 {
+    m_pLight_Manager.reset();
+
     m_pSampler_Manager.reset();
 
     m_pPipeline.reset();
@@ -248,6 +268,4 @@ void CGameInstance::Release_Engine()
     m_pTimer_Manager.reset();
 
     m_pGraphic_Device.reset();
-
-    m_pInput_Device.reset();
 }

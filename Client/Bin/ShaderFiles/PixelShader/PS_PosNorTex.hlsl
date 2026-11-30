@@ -1,7 +1,7 @@
 
 #include "../../../../EngineSDK/hlsl/Engine_PixelShader_Defines.hlsli"
 
-texture2D g_Texture[1] : register(t0);
+texture2D g_DiffuseTexture[1] : register(t0);
 
 struct Pixel_In
 {
@@ -19,7 +19,9 @@ Pixel_Out main_terrain(Pixel_In In)
 {
     Pixel_Out Out;
     
-    Out.vColor = g_Texture[0].Sample(g_LinearSampler, In.vTexcoord);
+    vector  vMtrlDiffuse = g_DiffuseTexture[0].Sample(g_LinearSampler, In.vTexcoord);
+    
+    Out.vColor = g_vLightDiffuse * vMtrlDiffuse;
     
     return Out;
 }
