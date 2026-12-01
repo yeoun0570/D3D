@@ -40,7 +40,9 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 {
     LIGHT_DESC      LightDesc{
         .vDirection = float4_t(1.f, -1.f, 1.f, 0.f),
-        .vDiffuse = float4_t(1.f, 0.f, 0.f, 1.f), 
+        .vDiffuse = float4_t(1.f, 1.f, 1.f, 1.f), 
+        .vAmbient = float4_t(0.4f, 0.4f, 0.4f, 1.f),
+        .vSpecular = float4_t(1.f, 1.f, 1.f, 1.f),
     };
 
     if (FAILED(CGameInstance::Get().Add_Light(LIGHT::DIRECTIONAL, LightDesc)))

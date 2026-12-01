@@ -213,10 +213,10 @@
     <ClInclude Include="Public\Input_Device.h">
       <Filter>00.System\01.Device\Input</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Light.h">
+    <ClInclude Include="public\Light.h">
       <Filter>01.Utility\09.Lights</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Light_Manager.h">
+    <ClInclude Include="public\Light_Manager.h">
       <Filter>01.Utility\09.Lights\Manager</Filter>
     </ClInclude>
   </ItemGroup>
@@ -305,10 +305,10 @@
     <ClCompile Include="Private\Input_Device.cpp">
       <Filter>00.System\01.Device\Input</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Light.cpp">
+    <ClCompile Include="private\Light.cpp">
       <Filter>01.Utility\09.Lights</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Light_Manager.cpp">
+    <ClCompile Include="private\Light_Manager.cpp">
       <Filter>01.Utility\09.Lights\Manager</Filter>
     </ClCompile>
   </ItemGroup>

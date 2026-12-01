@@ -12,3 +12,13 @@ cbuffer LightBuffer : register(b0)
     float4 g_vLightAmbient;
     float4 g_vLightSpecular;
 };
+
+
+cbuffer Freq_Frame : register(b1)
+{
+    row_major float4x4 g_OrthoViewMatrix, g_OrthoProjMatrix;
+    row_major float4x4 g_OrthoViewMatrixInv, g_OrthoProjMatrixInv;
+    row_major float4x4 g_ViewMatrix, g_ProjMatrix;
+    row_major float4x4 g_ViewMatrixInv, g_ProjMatrixInv;
+    float4 g_vCamPosition;
+};
