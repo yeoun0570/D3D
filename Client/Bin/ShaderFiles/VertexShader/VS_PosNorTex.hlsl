@@ -11,8 +11,9 @@ struct Vertex_In
 struct Vertex_Out
 {
     float4 vPosition : SV_POSITION;
-    float3 vNormal : NORMAL;
+    float4 vNormal : NORMAL;
     float2 vTexcoord : TEXCOORD0;
+    float4 vWorldPos : TEXCOORD1;
 };
 
 Vertex_Out main_terrain(Vertex_In In)
@@ -25,8 +26,9 @@ Vertex_Out main_terrain(Vertex_In In)
     matWVP = mul(matWV, g_ProjMatrix);
     
     Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
-    Out.vNormal = In.vNormal;
+    Out.vNormal = normalize(mul(vector(In.vNormal, 0.f), g_WorldMatrix));
     Out.vTexcoord = In.vTexcoord;
+    Out.vWorldPos = mul(vector(In.vPosition, 1.f), g_WorldMatrix);
     
     return Out;
 }

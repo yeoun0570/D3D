@@ -62,6 +62,9 @@ void CGameInstance::Update_Engine(f32_t fTimeDelta)
 
     m_pObject_Manager->Priority_Update(fTimeDelta);
     m_pObject_Manager->Update(fTimeDelta);
+
+    m_pPipeline->Update();
+
     m_pObject_Manager->Late_Update(fTimeDelta);
 
     m_pLevel_Manager->Update(fTimeDelta);
@@ -75,6 +78,8 @@ HRESULT CGameInstance::Draw_Begin(const float4_t* pClearColor)
         return E_FAIL;
 
     if (FAILED(m_pPipeline->Bind_VertexShader(ETOUI(V_SLOT::FRAME))))
+        return E_FAIL;
+    if (FAILED(m_pPipeline->Bind_PixelShader(ETOUI(P_CB_SLOT::FRAME))))
         return E_FAIL;
 
     if (FAILED(m_pSampler_Manager->Bind_PixelShader(g_strLinearSamplerTag, ETOUI(P_SAMPLER_SLOT::LINEAR_SAMPLER))))
