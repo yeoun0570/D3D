@@ -5,6 +5,7 @@
 #include "Camera_Free.h"
 #include "BackGround.h"
 #include "Terrain.h"
+#include "Monster.h"
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	: m_pDevice { pDevice }
@@ -127,6 +128,13 @@ HRESULT CLoader::Loading_For_GamePlayLV()
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_VIBuffer_Terrain"),
         CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("Bin/Resources/Textures/Terrain/Height.bmp")))))
         return E_FAIL;
+
+    /* For.Prototype_Component_Model_Fiona */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_Model_Fiona"),
+        CModel::Create(m_pDevice, m_pContext, "Bin/Resources/Models/Fiona/Fiona.fbx"))))
+        return E_FAIL;
+
+
     
         
     lstrcpy(m_szLoadingText, TEXT("정점셰이더을 로딩 중 입니다."));
@@ -135,10 +143,22 @@ HRESULT CLoader::Loading_For_GamePlayLV()
         CVertexShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/VertexShader/VS_PosNorTex.hlsl"), VTXNORTEX::Elements, VTXNORTEX::iNumElements, "main_terrain"))))
         return E_FAIL;
 
+    /* For.Prototype_Component_VertexShader_Mesh */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_VertexShader_Mesh"),
+        CVertexShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/VertexShader/VS_Mesh.hlsl"), VTXMESH::Elements, VTXMESH::iNumElements))))
+        return E_FAIL;
+
     /* For.Prototype_Component_PixelShader_Terrain */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Terrain"),
         CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_PosNorTex.hlsl"), "main_terrain"))))
         return E_FAIL;
+
+    /* For.Prototype_Component_PixelShader_Mesh */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Mesh"),
+        CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_Mesh.hlsl")))))
+        return E_FAIL;
+
+
 
     
 
@@ -154,6 +174,11 @@ HRESULT CLoader::Loading_For_GamePlayLV()
     /* For.Prototype_GameObject_Camera_Free */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Camera_Free"),
         CCamera_Free::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    /* For.Prototype_GameObject_Monster */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Monster"),
+        CMonster::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

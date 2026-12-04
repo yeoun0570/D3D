@@ -3,8 +3,7 @@
 
 texture2D g_DiffuseTexture[1] : register(t0);
 
-static const vector g_vMtrlAmbient = 1.f;
-static const vector g_vMtrlSpecular = 1.f;
+
 
 struct Pixel_In
 {

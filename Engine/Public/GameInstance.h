@@ -1,6 +1,7 @@
 #pragma once
 
 
+#include "Model.h"
 #include "Texture.h"
 #include "Renderer.h"
 #include "Pipeline.h"
@@ -38,6 +39,7 @@ public:
 	HRESULT Draw(const float4_t* pClearColor);
 	HRESULT Draw_End();
 	HRESULT Clear_Resources(uint32_t iClearLevelIndex);
+	f32_t Random(f32_t fMin, f32_t fMax);
 	float2_t ViewportSize() const {
 		return m_vViewportSize;
 	}

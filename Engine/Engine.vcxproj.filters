@@ -112,6 +112,9 @@
     <Filter Include="01.Utility\04.Component\Model\Mesh">
       <UniqueIdentifier>{8cbeae56-8909-42d4-aff7-17a5f089f4d8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Utility\04.Component\Model\Material">
+      <UniqueIdentifier>{6b77c043-d4a3-4d90-8f4b-164be4d1cfb9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Public\Engine_Defines.h">
@@ -225,11 +228,14 @@
     <ClInclude Include="public\Light_Manager.h">
       <Filter>01.Utility\09.Lights\Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Model.h">
+    <ClInclude Include="public\Model.h">
       <Filter>01.Utility\04.Component\Model</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Mesh.h">
+    <ClInclude Include="public\Mesh.h">
       <Filter>01.Utility\04.Component\Model\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\Material.h">
+      <Filter>01.Utility\04.Component\Model\Material</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -323,11 +329,14 @@
     <ClCompile Include="private\Light_Manager.cpp">
       <Filter>01.Utility\09.Lights\Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Model.cpp">
+    <ClCompile Include="private\Model.cpp">
       <Filter>01.Utility\04.Component\Model</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Mesh.cpp">
+    <ClCompile Include="private\Mesh.cpp">
       <Filter>01.Utility\04.Component\Model\Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Material.cpp">
+      <Filter>01.Utility\04.Component\Model\Material</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

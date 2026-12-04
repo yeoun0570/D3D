@@ -127,6 +127,10 @@ HRESULT CGameInstance::Clear_Resources(uint32_t iClearLevelIndex)
 
     return S_OK;
 }
+f32_t CGameInstance::Random(f32_t fMin, f32_t fMax)
+{
+    return fMin + (static_cast<f32_t>(rand()) / RAND_MAX) * (fMax - fMin);
+}
 #pragma region TIMER_MANAGER
 f32_t CGameInstance::Compute_TimeDelta(const wstring_t& strTimerTag)
 {
