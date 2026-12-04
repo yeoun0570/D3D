@@ -119,7 +119,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
-      <AdditionalDependencies>d3d11.lib;dxguid.lib;d3dcompiler.lib;DirectXTKd.lib;dinput8.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;dxguid.lib;d3dcompiler.lib;DirectXTKd.lib;dinput8.lib;assimp-vc143-mtd.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>ThirdPartyLib\</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
@@ -140,7 +140,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
-      <AdditionalDependencies>d3d11.lib;dxguid.lib;d3dcompiler.lib;DirectXTK.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;dxguid.lib;d3dcompiler.lib;DirectXTK.lib;assimp-vc143-mt.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>ThirdPartyLib\</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
@@ -164,6 +164,8 @@
     <ClInclude Include="public\Level_Manager.h" />
     <ClInclude Include="Public\Light.h" />
     <ClInclude Include="Public\Light_Manager.h" />
+    <ClInclude Include="Public\Mesh.h" />
+    <ClInclude Include="Public\Model.h" />
     <ClInclude Include="Public\Object_Manager.h" />
     <ClInclude Include="public\Pipeline.h" />
     <ClInclude Include="Public\PixelShader.h" />
@@ -196,6 +198,8 @@
     <ClCompile Include="private\Level_Manager.cpp" />
     <ClCompile Include="Private\Light.cpp" />
     <ClCompile Include="Private\Light_Manager.cpp" />
+    <ClCompile Include="Private\Mesh.cpp" />
+    <ClCompile Include="Private\Model.cpp" />
     <ClCompile Include="Private\Object_Manager.cpp" />
     <ClCompile Include="private\Pipeline.cpp" />
     <ClCompile Include="Private\PixelShader.cpp" />
