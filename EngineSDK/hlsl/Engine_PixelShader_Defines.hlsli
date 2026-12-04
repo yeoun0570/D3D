@@ -22,3 +22,6 @@ cbuffer Freq_Frame : register(b1)
     row_major float4x4 g_ViewMatrixInv, g_ProjMatrixInv;
     float4 g_vCamPosition;
 };
+
+static const vector g_vMtrlAmbient = 1.f;
+static const vector g_vMtrlSpecular = 1.f;

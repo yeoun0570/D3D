@@ -49,6 +49,9 @@
     <Filter Include="02.GameObjects\Camera\Free">
       <UniqueIdentifier>{91b43c9a-7e7c-4ed3-9191-d184f22dd3f1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Monster">
+      <UniqueIdentifier>{7d5602c5-e694-4ec5-89ca-ef097f19421f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="public\MainApp.h">
@@ -90,6 +93,9 @@
     <ClInclude Include="public\Camera_Free.h">
       <Filter>02.GameObjects\Camera\Free</Filter>
     </ClInclude>
+    <ClInclude Include="Public\Monster.h">
+      <Filter>02.GameObjects\Monster</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Private\MainApp.cpp">
@@ -119,6 +125,9 @@
     <ClCompile Include="private\Camera_Free.cpp">
       <Filter>02.GameObjects\Camera\Free</Filter>
     </ClCompile>
+    <ClCompile Include="Private\Monster.cpp">
+      <Filter>02.GameObjects\Monster</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -144,6 +153,12 @@
       <Filter>97.ShaderFiles\Vertex</Filter>
     </FxCompile>
     <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_PosTex.hlsl">
+      <Filter>97.ShaderFiles\Vertex</Filter>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_Mesh.hlsl">
+      <Filter>97.ShaderFiles\Pixel</Filter>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_Mesh.hlsl">
       <Filter>97.ShaderFiles\Vertex</Filter>
     </FxCompile>
   </ItemGroup>

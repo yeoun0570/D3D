@@ -16,7 +16,9 @@ HRESULT CLevel_GamePlay::Initialize()
 
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-        
+
+    if (FAILED(Ready_Layer_Monster(TEXT("Layer_Monster"))))
+        return E_FAIL;
 
     if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround"))))
         return E_FAIL;
@@ -66,6 +68,19 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const wstring_t& strLayerTag)
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Camera_Free"),
         ETOUI(LEVEL::GAMEPLAY), strLayerTag, &CameraFreeDesc)))
         return E_FAIL;
+
+    return S_OK;
+}
+
+HRESULT CLevel_GamePlay::Ready_Layer_Monster(const wstring_t& strLayerTag)
+{
+    for (uint32_t i = 0; i < 10; ++i)
+    {
+        if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Monster"),
+            ETOUI(LEVEL::GAMEPLAY), strLayerTag)))
+            return E_FAIL;
+    }
+    
 
     return S_OK;
 }

@@ -8,6 +8,7 @@ CMesh::CMesh(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 HRESULT CMesh::Initialize_Prototype(const aiMesh* pAIMesh)
 {
 #pragma region PUBLIC
+    m_iMaterialIndex = pAIMesh->mMaterialIndex;
     m_iNumVertexBuffers = 1;
     m_iVertexStride = sizeof VTXMESH;
     m_iNumVertices = pAIMesh->mNumVertices;

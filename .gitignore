@@ -19,8 +19,8 @@
 
 # Generated binaries only: keep room for runtime assets in Bin
 /Client/Bin/*.exe
-/Client/Bin/*.dll
 /Client/Bin/*.lib
+/Client/Bin/*.cso
 /Client/Bin/*.exp
 /Client/Bin/*.pdb
 /Client/Bin/*.ilk
