@@ -145,6 +145,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Public\Bone.h" />
     <ClInclude Include="Public\Camera.h" />
     <ClInclude Include="public\Component.h" />
     <ClInclude Include="public\ConstantBuffer.h" />
@@ -187,6 +188,7 @@
     <ClInclude Include="Public\VIBuffer_Terrain.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Private\Bone.cpp" />
     <ClCompile Include="Private\Camera.cpp" />
     <ClCompile Include="Private\Component.cpp" />
     <ClCompile Include="private\ConstantBuffer.cpp" />
