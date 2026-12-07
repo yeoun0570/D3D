@@ -23,8 +23,8 @@ HRESULT CMonster::Initialize(void* pArg)
 	if (FAILED(Ready_Components()))
 		return E_FAIL;
 
-	m_pTransformCom->Set_State(STATE::POSITION,
-		XMVectorSet(CGameInstance::Get().Random(0.f, 10.f), 3.f, CGameInstance::Get().Random(0.f, 10.f), 1.f));
+	/*m_pTransformCom->Set_State(STATE::POSITION,
+		XMVectorSet(CGameInstance::Get().Random(0.f, 10.f), 3.f, CGameInstance::Get().Random(0.f, 10.f), 1.f));*/
 	return S_OK;
 }
 
@@ -78,7 +78,7 @@ HRESULT CMonster::Render()
 
 HRESULT CMonster::Ready_Components()
 {
-	if (FAILED(__super::Add_Component(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_Model_Fiona"),
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_Model_ForkLift"),
 		TEXT("Com_Model"), m_pModelCom)))
 		return E_FAIL;	
 

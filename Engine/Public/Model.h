@@ -18,19 +18,21 @@ public:
 	}
 
 public:
-	virtual HRESULT Initialize_Prototype(const char_t* pModelFilePath);
+	virtual HRESULT Initialize_Prototype(MODEL eType, const char_t* pModelFilePath, fmatrix_t PreTransformMatrix);
 	virtual HRESULT Initialize(void* pArg) override;
 
 	
 
 public:
+	void Play_Animation(f32_t fTimeDelta);
 	HRESULT Render(uint32_t iMeshIndex);
-
 	HRESULT Bind_Material_PixelShader(uint32_t iMeshIndex, aiTextureType eMaterialType, uint32_t iSlot, uint32_t iTextureIndex = 0);
 
 private:
 	const aiScene*				m_pAIScene = { nullptr };
 	Assimp::Importer			m_Importer = {};
+	float4x4_t					m_PreTransformMatrix = {};
+	MODEL						m_eType = {};
 
 private:
 	uint32_t							m_iNumMeshes = { };
@@ -39,14 +41,15 @@ private:
 	uint32_t							m_iNumMaterials = {};
 	vector<shared_ptr<class CMaterial>>	m_Materials;
 
+	vector<shared_ptr<class CBone>>		m_Bones;
+
 public:
-	HRESULT Ready_Meshes();
+	HRESULT Ready_Meshes(fmatrix_t PreTransformMatrix);
 	HRESULT Ready_Materials(const char_t* pModelFilePath);
-	
-
+	HRESULT Ready_Bones(const aiNode* pAINode, int32_t iParentIndex = -1);
 
 public:
-	static shared_ptr<CModel> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const char_t* pModelFilePath);
+	static shared_ptr<CModel> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, MODEL eType, const char_t* pModelFilePath, fmatrix_t PreTransformMatrix);
 	virtual shared_ptr<CPrototype> Clone(void* pArg) override;
 };
 

@@ -115,6 +115,9 @@
     <Filter Include="01.Utility\04.Component\Model\Material">
       <UniqueIdentifier>{6b77c043-d4a3-4d90-8f4b-164be4d1cfb9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Utility\04.Component\Model\Bone">
+      <UniqueIdentifier>{240535b8-98d2-42f3-9976-1ec06c4b9400}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Public\Engine_Defines.h">
@@ -234,8 +237,11 @@
     <ClInclude Include="public\Mesh.h">
       <Filter>01.Utility\04.Component\Model\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Material.h">
+    <ClInclude Include="public\Material.h">
       <Filter>01.Utility\04.Component\Model\Material</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\Bone.h">
+      <Filter>01.Utility\04.Component\Model\Bone</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -335,8 +341,11 @@
     <ClCompile Include="private\Mesh.cpp">
       <Filter>01.Utility\04.Component\Model\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Material.cpp">
+    <ClCompile Include="private\Material.cpp">
       <Filter>01.Utility\04.Component\Model\Material</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Bone.cpp">
+      <Filter>01.Utility\04.Component\Model\Bone</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

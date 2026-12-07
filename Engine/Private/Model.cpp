@@ -1,5 +1,6 @@
 #include "Model.h"
 #include "Mesh.h"
+#include "Bone.h"
 
 #include "Material.h"
 
@@ -10,25 +11,39 @@ CModel::CModel(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContex
 
 CModel::CModel(const CModel& Prototype)
     : CComponent { Prototype }
+    , m_eType { Prototype.m_eType }
     , m_iNumMeshes { Prototype.m_iNumMeshes }
     , m_Meshes { Prototype.m_Meshes }
     , m_iNumMaterials{ Prototype.m_iNumMaterials }
     , m_Materials{ Prototype.m_Materials }
+    , m_PreTransformMatrix { Prototype.m_PreTransformMatrix }
+    , m_Bones{ Prototype.m_Bones }
 {
+
 }
 
-HRESULT CModel::Initialize_Prototype(const char_t* pModelFilePath)
+HRESULT CModel::Initialize_Prototype(MODEL eType, const char_t* pModelFilePath, fmatrix_t PreTransformMatrix)
 {
-    uint32_t        iFlag = aiProcess_PreTransformVertices | aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
+    m_eType = eType;
+
+    uint32_t        iFlag = aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
+
+    if (MODEL::NONANIM == m_eType)
+        iFlag |= aiProcess_PreTransformVertices;
 
     m_pAIScene = m_Importer.ReadFile(pModelFilePath, iFlag);
     if (nullptr == m_pAIScene)
         return E_FAIL;
 
-    if (FAILED(Ready_Meshes()))
+    XMStoreFloat4x4(&m_PreTransformMatrix, PreTransformMatrix);
+
+    if (FAILED(Ready_Meshes(PreTransformMatrix)))
         return E_FAIL;
 
     if (FAILED(Ready_Materials(pModelFilePath)))
+        return E_FAIL;
+
+    if (FAILED(Ready_Bones(m_pAIScene->mRootNode)))
         return E_FAIL;
 
     return S_OK;
@@ -37,6 +52,20 @@ HRESULT CModel::Initialize_Prototype(const char_t* pModelFilePath)
 HRESULT CModel::Initialize(void* pArg)
 {
     return S_OK;
+}
+
+void CModel::Play_Animation(f32_t fTimeDelta)
+{
+    /* 1. 현재 재생하고자하는 애니메이션에 맞게끔 뼈들의 상태(m_TransformationMatrix)를 셋팅한다.  */
+
+
+    /* 2. 모든 뼈들을 순회하면서 갱신된 m_TransformationMatrix행렬을 바탕으로하여 
+    m_CombinedTransformationMatrix를 셋팅한다.*/
+    for (auto& pBone : m_Bones)
+    {
+        if (nullptr != pBone)
+            pBone->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
+    }
 }
 
 HRESULT CModel::Render(uint32_t iMeshIndex)
@@ -63,7 +92,7 @@ HRESULT CModel::Bind_Material_PixelShader(uint32_t iMeshIndex, aiTextureType eMa
     
 }
 
-HRESULT CModel::Ready_Meshes()
+HRESULT CModel::Ready_Meshes(fmatrix_t PreTransformMatrix)
 {
     m_iNumMeshes = m_pAIScene->mNumMeshes;
 
@@ -71,13 +100,16 @@ HRESULT CModel::Ready_Meshes()
 
     for (uint32_t i = 0; i < m_iNumMeshes; i++)
     {
-        auto        pMesh = CMesh::Create(m_pDevice, m_pContext, m_pAIScene->mMeshes[i]);
+        auto        pMesh = CMesh::Create(m_pDevice, m_pContext, m_eType, m_pAIScene->mMeshes[i], PreTransformMatrix);
         if (nullptr == pMesh)
             return E_FAIL;
 
+        
         m_Meshes.push_back(pMesh);
+        
     }
-     
+
+    
     return S_OK;
 }
 
@@ -97,11 +129,27 @@ HRESULT CModel::Ready_Materials(const char_t* pModelFilePath)
     return S_OK;
 }
 
-shared_ptr<CModel> CModel::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const char_t* pModelFilePath)
+HRESULT CModel::Ready_Bones(const aiNode* pAINode, int32_t iParentIndex)
+{
+    auto        pBone = CBone::Create(pAINode, iParentIndex);
+    if (nullptr == pBone)
+        return E_FAIL;
+
+    m_Bones.push_back(pBone);
+
+    int32_t iBoneIndex = m_Bones.size() - 1;
+
+    for (uint32_t i = 0; i < pAINode->mNumChildren; ++i)
+        Ready_Bones(pAINode->mChildren[i], iBoneIndex);
+
+    return S_OK;
+}
+
+shared_ptr<CModel> CModel::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, MODEL eType, const char_t* pModelFilePath, fmatrix_t PreTransformMatrix)
 {
     auto    pInstance = shared_ptr<CModel>(new CModel(pDevice, pContext));
 
-    if (FAILED(pInstance->Initialize_Prototype(pModelFilePath)))
+    if (FAILED(pInstance->Initialize_Prototype(eType, pModelFilePath, PreTransformMatrix)))
     {
         MSG_BOX("Failed to Created : CModel");
         pInstance.reset();

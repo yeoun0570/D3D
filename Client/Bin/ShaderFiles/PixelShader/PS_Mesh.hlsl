@@ -23,6 +23,8 @@ Pixel_Out main(Pixel_In In)
     Pixel_Out Out;
     
     vector  vMtrlDiffuse = g_DiffuseTexture[0].Sample(g_LinearSampler, In.vTexcoord);
+    if (vMtrlDiffuse.a < 0.3f)
+        discard;
     
     float fShade = max(dot(normalize(g_vLightDir) * -1.f, In.vNormal), 0.f);
     
