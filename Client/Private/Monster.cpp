@@ -110,6 +110,8 @@ HRESULT CMonster::Bind_Shader_Resources()
 	if (FAILED(m_pTransformCom->Bind_VertexShader(0)))
 		return E_FAIL;
 
+
+
 	if (FAILED(CGameInstance::Get().Bind_Light_PixelShader(0, ETOUI(P_CB_SLOT::LIGHT))))
 		return E_FAIL;
 

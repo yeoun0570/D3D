@@ -64,7 +64,7 @@ void CChannel::Update_TransformationMatrix(const vector<shared_ptr<class CBone>>
     matrix_t        TransformationMatrix{};
     vector_t        vScale{}, vRotation{}, vTranslation{};
 
-    /* 보간이 필요없다. */
+    /* 보간이 필요어ㅣㅄ다. */
     auto        LastKeyFrame = m_KeyFrames.back();
 
 
