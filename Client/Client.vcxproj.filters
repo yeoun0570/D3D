@@ -52,6 +52,18 @@
     <Filter Include="02.GameObjects\Monster">
       <UniqueIdentifier>{7d5602c5-e694-4ec5-89ca-ef097f19421f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Player">
+      <UniqueIdentifier>{773c8328-3d06-4a77-aa9d-4bd18f1f030c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body">
+      <UniqueIdentifier>{3b8171bd-c495-41a0-9ddf-5bb1668b71fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Weapon">
+      <UniqueIdentifier>{b8d8e33a-2574-44ec-b3ab-ecc8bbcab185}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Effect">
+      <UniqueIdentifier>{4feb7d41-03b7-4c95-ad74-0bef59c7250d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="public\MainApp.h">
@@ -96,6 +108,12 @@
     <ClInclude Include="Public\Monster.h">
       <Filter>02.GameObjects\Monster</Filter>
     </ClInclude>
+    <ClInclude Include="Public\Player.h">
+      <Filter>02.GameObjects\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\Body_Player.h">
+      <Filter>02.GameObjects\Player\Body</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Private\MainApp.cpp">
@@ -127,6 +145,12 @@
     </ClCompile>
     <ClCompile Include="Private\Monster.cpp">
       <Filter>02.GameObjects\Monster</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Player.cpp">
+      <Filter>02.GameObjects\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Body_Player.cpp">
+      <Filter>02.GameObjects\Player\Body</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
