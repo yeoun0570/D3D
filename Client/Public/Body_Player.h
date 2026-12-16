@@ -22,6 +22,9 @@ private:
 	CBody_Player(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:
 	virtual ~CBody_Player() = default;
+	
+public:
+	const float4x4_t* Get_SocketMatrix(const char_t* pSocketName);
 
 public:
 	virtual HRESULT Initialize_Prototype() override;

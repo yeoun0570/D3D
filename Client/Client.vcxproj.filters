@@ -108,11 +108,14 @@
     <ClInclude Include="Public\Monster.h">
       <Filter>02.GameObjects\Monster</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Player.h">
+    <ClInclude Include="public\Player.h">
       <Filter>02.GameObjects\Player</Filter>
     </ClInclude>
     <ClInclude Include="Public\Body_Player.h">
       <Filter>02.GameObjects\Player\Body</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\Weapon.h">
+      <Filter>02.GameObjects\Player\Weapon</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -146,11 +149,14 @@
     <ClCompile Include="Private\Monster.cpp">
       <Filter>02.GameObjects\Monster</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Player.cpp">
+    <ClCompile Include="private\Player.cpp">
       <Filter>02.GameObjects\Player</Filter>
     </ClCompile>
     <ClCompile Include="Private\Body_Player.cpp">
       <Filter>02.GameObjects\Player\Body</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Weapon.cpp">
+      <Filter>02.GameObjects\Player\Weapon</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

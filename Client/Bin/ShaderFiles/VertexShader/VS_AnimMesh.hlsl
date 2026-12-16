@@ -30,6 +30,8 @@ Vertex_Out main(Vertex_In In)
 {
     Vertex_Out Out;
     
+    In.vBlendWeight.w = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
+    
     float4x4 BoneMatrix = g_BoneMatrices[In.vBlendIndex.x] * In.vBlendWeight.x +
         g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
         g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +

@@ -2,6 +2,7 @@
 
 #include "GameInstance.h"
 #include "Body_Player.h"
+#include "Weapon.h"
 
 CPlayer::CPlayer(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -108,6 +109,15 @@ HRESULT CPlayer::Ready_PartObjects()
 
 	if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Body_Player"),
 		TEXT("Part_Body"), &BodyDesc)))
+		return E_FAIL;
+
+	CWeapon::WEAPON_DESC		WeaponDesc{};
+	WeaponDesc.pParentTransformCom = m_pTransformCom;
+	WeaponDesc.pParentState = &m_iState;
+	WeaponDesc.pSocketMatrix = dynamic_pointer_cast<CBody_Player>(m_PartObjects[TEXT("Part_Body")])->Get_SocketMatrix("SWORD");
+
+	if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Weapon"),
+		TEXT("Part_Weapon"), &WeaponDesc)))
 		return E_FAIL;
 
 	return S_OK;
