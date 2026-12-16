@@ -24,6 +24,7 @@ public:
 	HRESULT Bind_BoneMatrix_VertexShader(const vector<shared_ptr<class CBone>>& Bones, uint32_t iSlot);
 
 private:
+	char_t				m_szName[MAX_PATH] = {};
 	uint32_t			m_iMaterialIndex = {  };
 	uint32_t			m_iNumBones = {};
 	vector<int32_t>		m_iBoneIndices;

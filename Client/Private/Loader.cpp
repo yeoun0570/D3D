@@ -4,8 +4,10 @@
 
 #include "Camera_Free.h"
 #include "BackGround.h"
+
 #include "Terrain.h"
 #include "Monster.h"
+#include "Weapon.h"
 #include "Player.h"
 #include "Body_Player.h"
 
@@ -208,6 +210,11 @@ HRESULT CLoader::Loading_For_GamePlayLV()
     /* For.Prototype_GameObject_Body_Player */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Body_Player"),
         CBody_Player::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    /* For.Prototype_GameObject_Weapon */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Weapon"),
+        CWeapon::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

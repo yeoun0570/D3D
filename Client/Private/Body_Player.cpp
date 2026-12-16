@@ -8,6 +8,11 @@ CBody_Player::CBody_Player(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceCont
 {
 }
 
+const float4x4_t* CBody_Player::Get_SocketMatrix(const char_t* pSocketName)
+{
+	return m_pModelCom->Get_CombinedTransformationMatrix(pSocketName);	
+}
+
 HRESULT CBody_Player::Initialize_Prototype()
 {
 	if (FAILED(__super::Initialize_Prototype()))

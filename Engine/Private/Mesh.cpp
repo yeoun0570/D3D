@@ -16,6 +16,7 @@ HRESULT CMesh::Initialize_Prototype(MODEL eType, shared_ptr<CModel> pModel, cons
         return E_FAIL;
 
 #pragma region PUBLIC
+    strcpy_s(m_szName, pAIMesh->mName.C_Str());
     m_iMaterialIndex = pAIMesh->mMaterialIndex;
     m_iNumVertexBuffers = 1;    
     m_iNumVertices = pAIMesh->mNumVertices;
@@ -211,6 +212,18 @@ HRESULT CMesh::Ready_VertexBuffer_ForAnim(shared_ptr<CModel> pModel, const aiMes
             }
         }  
 
+    }
+
+    if (0 == m_iNumBones)
+    {
+        m_iNumBones = 1;
+
+        m_iBoneIndices.push_back(pModel->Get_BoneIndex(m_szName));
+
+        float4x4_t      OffsetMatrix = {};
+        XMStoreFloat4x4(&OffsetMatrix, XMMatrixIdentity());
+
+        m_OffsetMatrices.push_back(OffsetMatrix);
     }
 
     D3D11_SUBRESOURCE_DATA          VertexInitialData{
