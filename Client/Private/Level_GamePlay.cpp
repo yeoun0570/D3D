@@ -37,6 +37,8 @@ void CLevel_GamePlay::Update(f32_t fTimeDelta)
 HRESULT CLevel_GamePlay::Render()
 {
 #ifdef _DEBUG
+    CGameInstance::Get().Render_Font(TEXT("Font_166"), TEXT("아 피곤해"), XMVectorSet(0.f, 0.f, 0.f, 1.f), XMVectorSet(0.f, 1.f, 0.f, 1.f));
+
     SetWindowText(g_hWnd, TEXT("게임플레이레벨입니다."));
 #endif
 	return S_OK;

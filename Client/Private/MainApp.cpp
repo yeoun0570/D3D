@@ -27,11 +27,22 @@ HRESULT CMainApp::Initialize()
     if (FAILED(CGameInstance::Get().Initialize_Engine(EngineDesc, m_pDevice, m_pContext)))
         return E_FAIL;
 
+    if (FAILED(Ready_Fonts()))
+        return E_FAIL;
+
     if (FAILED(Ready_Statics()))
         return E_FAIL;    
 
     if (FAILED(Start_Level(LEVEL::LOGO)))
         return E_FAIL;
+
+    //ID3D11BlendState
+    //ID3D11DepthStencilState
+    //ID3D11RasterizerState
+
+    //m_pContext->RSSetState();
+    //m_pContext->OMSetDepthStencilState();
+    //m_pContext->OMSetBlendState();
 
     return S_OK;
 }
@@ -84,6 +95,19 @@ HRESULT CMainApp::Ready_Statics()
         CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_PosTex.hlsl")))))
         return E_FAIL;
         
+
+    return S_OK;
+}
+
+HRESULT CMainApp::Ready_Fonts()
+{
+    /*
+    MakeSpriteFont "³Ø½¼lv1°íµñ Bold" /FontSize:20 /FastPack /CharacterRegion:0x0020-0x00FF /CharacterRegion:0x3131-0x3163 /CharacterRegion:0xAC00-0xD800 /DefaultCharacter:0xAC00 165ex.spritefont
+    */
+
+
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_166"), TEXT("Bin/Resources/Fonts/166ex.spritefont"))))
+        return E_FAIL;
 
     return S_OK;
 }

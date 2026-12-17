@@ -152,6 +152,7 @@
     <ClInclude Include="public\Component.h" />
     <ClInclude Include="public\ConstantBuffer.h" />
     <ClInclude Include="Public\ContainerObject.h" />
+    <ClInclude Include="Public\CustomFont.h" />
     <ClInclude Include="Public\Engine_Defines.h" />
     <ClInclude Include="Public\Engine_Enum.h" />
     <ClInclude Include="Public\Engine_Function.h" />
@@ -159,6 +160,7 @@
     <ClInclude Include="Public\Engine_Macro.h" />
     <ClInclude Include="Public\Engine_Struct.h" />
     <ClInclude Include="Public\Engine_Typedef.h" />
+    <ClInclude Include="Public\Font_Manager.h" />
     <ClInclude Include="public\GameInstance.h" />
     <ClInclude Include="Public\GameObject.h" />
     <ClInclude Include="Public\Graphic_Device.h" />
@@ -178,6 +180,7 @@
     <ClInclude Include="Public\Prototype.h" />
     <ClInclude Include="Public\Prototype_Manager.h" />
     <ClInclude Include="Public\Renderer.h" />
+    <ClInclude Include="Public\RenderState.h" />
     <ClInclude Include="public\SamplerState.h" />
     <ClInclude Include="public\Sampler_Manager.h" />
     <ClInclude Include="public\Shader.h" />
@@ -199,6 +202,8 @@
     <ClCompile Include="Private\Component.cpp" />
     <ClCompile Include="private\ConstantBuffer.cpp" />
     <ClCompile Include="Private\ContainerObject.cpp" />
+    <ClCompile Include="Private\CustomFont.cpp" />
+    <ClCompile Include="Private\Font_Manager.cpp" />
     <ClCompile Include="private\GameInstance.cpp" />
     <ClCompile Include="Private\GameObject.cpp" />
     <ClCompile Include="Private\Graphic_Device.cpp" />
@@ -218,6 +223,7 @@
     <ClCompile Include="Private\Prototype.cpp" />
     <ClCompile Include="Private\Prototype_Manager.cpp" />
     <ClCompile Include="Private\Renderer.cpp" />
+    <ClCompile Include="Private\RenderState.cpp" />
     <ClCompile Include="private\SamplerState.cpp" />
     <ClCompile Include="private\Sampler_Manager.cpp" />
     <ClCompile Include="private\Shader.cpp" />

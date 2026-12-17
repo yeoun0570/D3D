@@ -9,6 +9,7 @@
 #include "PixelShader.h"
 #include "VertexShader.h"
 #include "Input_Device.h"
+#include "Font_Manager.h"
 #include "Timer_Manager.h"
 #include "VIBuffer_Rect.h"
 #include "Level_Manager.h"
@@ -91,6 +92,11 @@ public:
 	HRESULT Bind_Light_PixelShader(uint32_t iIndex, uint32_t iSlot);
 #pragma endregion
 
+#pragma region FONT_MANAGER
+	HRESULT Add_Font(const wstring_t& strFontTag, const wchar_t* pFontFilePath);
+	void Render_Font(const wstring_t& strFontTag, const wchar_t* pText, fvector_t vPosition, fvector_t vColor = XMVectorSet(1.f, 1.f, 1.f, 1.f), f32_t fRotation = 0.f, fvector_t vOrigin = XMVectorSet(0.f, 0.f, 0.f, 1.f), fvector_t vScale = XMVectorSet(1.f, 1.f, 1.f, 1.f));
+#pragma endregion
+
 
 private:
 	unique_ptr<CTimer_Manager>				m_pTimer_Manager = { nullptr };
@@ -103,6 +109,7 @@ private:
 	unique_ptr<CSampler_Manager>			m_pSampler_Manager = { nullptr };
 	unique_ptr<CInput_Device>				m_pInput_Device = { nullptr };
 	unique_ptr<CLight_Manager>				m_pLight_Manager = { nullptr };
+	unique_ptr<CFont_Manager>				m_pFont_Manager = { nullptr };
 
 
 
