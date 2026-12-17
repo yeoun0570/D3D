@@ -5,6 +5,7 @@
 
 #include "Input_Device.h"
 
+
 CGameInstance::CGameInstance()
 {
 }
@@ -51,6 +52,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, _Out_ Co
 
     m_pLight_Manager = CLight_Manager::Create(pDevice, pContext);
     if (nullptr == m_pLight_Manager)
+        return E_FAIL;
+
+    m_pFont_Manager = CFont_Manager::Create(pDevice, pContext);
+    if (nullptr == m_pFont_Manager)
         return E_FAIL;
 
     return S_OK;
@@ -254,13 +259,29 @@ HRESULT CGameInstance::Bind_Light_PixelShader(uint32_t iIndex, uint32_t iSlot)
 {
     return m_pLight_Manager->Bind_PixelShader(iIndex, iSlot);
 }
+#pragma endregion
+
+#pragma region FONT_MANAGER
+HRESULT CGameInstance::Add_Font(const wstring_t& strFontTag, const wchar_t* pFontFilePath)
+{
+    return m_pFont_Manager->Add_Font(strFontTag, pFontFilePath);
+}
+
+void CGameInstance::Render_Font(const wstring_t& strFontTag, const wchar_t* pText, fvector_t vPosition, fvector_t vColor, f32_t fRotation, fvector_t vOrigin, fvector_t vScale)
+{
+    m_pFont_Manager->Render(strFontTag, pText, vPosition, vColor, fRotation, vOrigin, vScale);
+}
 
 
 #pragma endregion
 
 void CGameInstance::Release_Engine()
 {
+    m_pFont_Manager.reset();
+
     m_pLight_Manager.reset();
+
+    m_pInput_Device.reset();
 
     m_pSampler_Manager.reset();
 

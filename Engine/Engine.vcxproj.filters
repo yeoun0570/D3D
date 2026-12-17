@@ -130,6 +130,18 @@
     <Filter Include="01.Utility\03.GameObject\ContainerObject\PartObject">
       <UniqueIdentifier>{c3ef0e8f-13e5-4e0d-9f28-0eeed0f82ba6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Utility\10.Fonts">
+      <UniqueIdentifier>{b037ff69-1cf6-4607-ae76-719bf8d09e3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\10.Fonts\Manager">
+      <UniqueIdentifier>{3f299572-fec8-45b8-b5ef-1ed64e68ee78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\11.RenderState">
+      <UniqueIdentifier>{842eb922-8b9f-46ed-a48e-ce16cc4bef50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\11.RenderState\RenderState_Manager">
+      <UniqueIdentifier>{ab69250d-bd0f-4d9d-893a-55eb25314c7c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Public\Engine_Defines.h">
@@ -267,6 +279,15 @@
     <ClInclude Include="public\PartObject.h">
       <Filter>01.Utility\03.GameObject\ContainerObject\PartObject</Filter>
     </ClInclude>
+    <ClInclude Include="Public\CustomFont.h">
+      <Filter>01.Utility\10.Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\RenderState.h">
+      <Filter>01.Utility\11.RenderState</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\Font_Manager.h">
+      <Filter>01.Utility\10.Fonts\Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Private\Timer_Manager.cpp">
@@ -382,6 +403,15 @@
     </ClCompile>
     <ClCompile Include="private\PartObject.cpp">
       <Filter>01.Utility\03.GameObject\ContainerObject\PartObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Font_Manager.cpp">
+      <Filter>01.Utility\10.Fonts\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\RenderState.cpp">
+      <Filter>01.Utility\11.RenderState</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\CustomFont.cpp">
+      <Filter>01.Utility\10.Fonts</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
