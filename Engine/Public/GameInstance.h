@@ -6,6 +6,7 @@
 #include "Renderer.h"
 #include "Pipeline.h"
 #include "Transform.h"
+#include "RenderState.h"
 #include "PixelShader.h"
 #include "VertexShader.h"
 #include "Input_Device.h"
@@ -14,6 +15,7 @@
 #include "VIBuffer_Rect.h"
 #include "Level_Manager.h"
 #include "Light_Manager.h"
+#include "VIBuffer_Cube.h"
 #include "Graphic_Device.h"
 #include "Object_Manager.h"
 #include "ConstantBuffer.h"
@@ -95,6 +97,12 @@ public:
 #pragma region FONT_MANAGER
 	HRESULT Add_Font(const wstring_t& strFontTag, const wchar_t* pFontFilePath);
 	void Render_Font(const wstring_t& strFontTag, const wchar_t* pText, fvector_t vPosition, fvector_t vColor = XMVectorSet(1.f, 1.f, 1.f, 1.f), f32_t fRotation = 0.f, fvector_t vOrigin = XMVectorSet(0.f, 0.f, 0.f, 1.f), fvector_t vScale = XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+#pragma endregion
+
+#pragma region RENDERSTATE
+	HRESULT Add_RasterizerState(const wstring_t& strRenderStateTag, const D3D11_RASTERIZER_DESC& Desc);
+	HRESULT Bind_RenderState(RENDERSTATE eState, const wstring_t& strRenderStateTag);
 #pragma endregion
 
 
@@ -110,6 +118,7 @@ private:
 	unique_ptr<CInput_Device>				m_pInput_Device = { nullptr };
 	unique_ptr<CLight_Manager>				m_pLight_Manager = { nullptr };
 	unique_ptr<CFont_Manager>				m_pFont_Manager = { nullptr };
+	unique_ptr<CRenderState>				m_pRenderState = { nullptr };
 
 
 

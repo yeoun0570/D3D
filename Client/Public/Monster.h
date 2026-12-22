@@ -38,6 +38,9 @@ private:
 
 private:
 	HRESULT Ready_Components();
+	HRESULT Begin_RenderState();
+	HRESULT End_RenderState();
+
 	HRESULT Bind_Shader_Resources();
 	HRESULT Release_Shader_Resources();
 

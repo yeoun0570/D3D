@@ -107,6 +107,10 @@ HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const wstring_t& strLayerTag)
         ETOUI(LEVEL::GAMEPLAY), strLayerTag)))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Sky"),
+        ETOUI(LEVEL::GAMEPLAY), strLayerTag)))
+        return E_FAIL;
+
     return S_OK;
 }
 

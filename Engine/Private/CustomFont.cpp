@@ -27,6 +27,8 @@ void CCustomFont::Render(const wchar_t* pText, fvector_t vPosition, fvector_t vC
     m_pFont->DrawString(m_pBatch.get(), pText, vPosition, vColor, fRotation, vOrigin, vScale);
 
     m_pBatch->End();
+
+
 }
 
 shared_ptr<CCustomFont> CCustomFont::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const wchar_t* pFontFilePath)
