@@ -9,6 +9,8 @@
 #include "Monster.h"
 #include "Weapon.h"
 #include "Player.h"
+#include "Sky.h"
+
 #include "Body_Player.h"
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -127,10 +129,20 @@ HRESULT CLoader::Loading_For_GamePlayLV()
         CTexture::Create(m_pDevice, m_pContext, TEXT("Bin/Resources/Textures/Terrain/Tile0.jpg"), 1))))
         return E_FAIL;
 
+    /* For.Prototype_Component_Texture_Sky */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_Texture_Sky"),
+        CTexture::Create(m_pDevice, m_pContext, TEXT("Bin/Resources/Textures/SkyBox/Sky_%d.dds"), 4))))
+        return E_FAIL;
+
     lstrcpy(m_szLoadingText, TEXT("모델을 로딩 중 입니다."));
     /* For.Prototype_Component_VIBuffer_Terrain */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_VIBuffer_Terrain"),
         CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("Bin/Resources/Textures/Terrain/Height.bmp")))))
+        return E_FAIL;
+
+    /* For.Prototype_Component_VIBuffer_Cube */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_VIBuffer_Cube"),
+        CVIBuffer_Cube::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     matrix_t        PreTransformMatrix = XMMatrixIdentity();
@@ -169,6 +181,11 @@ HRESULT CLoader::Loading_For_GamePlayLV()
         CVertexShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/VertexShader/VS_AnimMesh.hlsl"), VTXANIMMESH::Elements, VTXANIMMESH::iNumElements))))
         return E_FAIL;
 
+    /* For.Prototype_Component_VertexShader_Cube */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_VertexShader_Cube"),
+        CVertexShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/VertexShader/VS_Cube.hlsl"), VTXCUBE::Elements, VTXCUBE::iNumElements))))
+        return E_FAIL;
+
     /* For.Prototype_Component_PixelShader_Terrain */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Terrain"),
         CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_PosNorTex.hlsl"), "main_terrain"))))
@@ -177,6 +194,16 @@ HRESULT CLoader::Loading_For_GamePlayLV()
     /* For.Prototype_Component_PixelShader_Mesh */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Mesh"),
         CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_Mesh.hlsl")))))
+        return E_FAIL;
+
+    /* For.Prototype_Component_PixelShader_Mesh_Alpha */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Mesh_Alpha"),
+        CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_Mesh.hlsl"), "main_alpha"))))
+        return E_FAIL;
+
+    /* For.Prototype_Component_PixelShader_Cube */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Cube"),
+        CPixelShader::Create(m_pDevice, m_pContext, TEXT("Bin/ShaderFiles/PixelShader/PS_Cube.hlsl")))))
         return E_FAIL;
 
 
@@ -215,6 +242,11 @@ HRESULT CLoader::Loading_For_GamePlayLV()
     /* For.Prototype_GameObject_Weapon */
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Weapon"),
         CWeapon::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    /* For.Prototype_GameObject_Sky */
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Sky"),
+        CSky::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

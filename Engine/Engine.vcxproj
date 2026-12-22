@@ -191,6 +191,7 @@
     <ClInclude Include="Public\UIObject.h" />
     <ClInclude Include="public\VertexShader.h" />
     <ClInclude Include="public\VIBuffer.h" />
+    <ClInclude Include="Public\VIBuffer_Cube.h" />
     <ClInclude Include="Public\VIBuffer_Rect.h" />
     <ClInclude Include="Public\VIBuffer_Terrain.h" />
   </ItemGroup>
@@ -234,6 +235,7 @@
     <ClCompile Include="Private\UIObject.cpp" />
     <ClCompile Include="private\VertexShader.cpp" />
     <ClCompile Include="private\VIBuffer.cpp" />
+    <ClCompile Include="Private\VIBuffer_Cube.cpp" />
     <ClCompile Include="Private\VIBuffer_Rect.cpp" />
     <ClCompile Include="Private\VIBuffer_Terrain.cpp" />
   </ItemGroup>

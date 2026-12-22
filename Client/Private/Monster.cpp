@@ -64,6 +64,8 @@ HRESULT CMonster::Render()
 	if (FAILED(Bind_Shader_Resources()))
 		return E_FAIL;
 
+	if (FAILED(Begin_RenderState()))
+		return E_FAIL;
 
 	uint32_t iNumMeshes = m_pModelCom->Get_NumMeshes();
 
@@ -77,6 +79,8 @@ HRESULT CMonster::Render()
 		m_pModelCom->Render(i);
 	}
 
+	if (FAILED(End_RenderState()))
+		return E_FAIL;
 
 	if (FAILED(Release_Shader_Resources()))
 		return E_FAIL;
@@ -95,8 +99,24 @@ HRESULT CMonster::Ready_Components()
 		TEXT("Com_VS"), m_pShaderCom[ETOUI(SHADER::VERTEX)])))
 		return E_FAIL;
 
-	if (FAILED(__super::Add_Component(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Mesh"),
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_PixelShader_Mesh_Alpha"),
 		TEXT("Com_PS"), m_pShaderCom[ETOUI(SHADER::PIXEL)])))
+		return E_FAIL;
+
+	return S_OK;
+}
+
+HRESULT CMonster::Begin_RenderState()
+{
+	if (FAILED(CGameInstance::Get().Bind_RenderState(RENDERSTATE::BLEND, g_strBSTag_AlphaBlend)))
+		return E_FAIL;	
+
+	return S_OK;
+}
+
+HRESULT CMonster::End_RenderState()
+{
+	if (FAILED(CGameInstance::Get().Bind_RenderState(RENDERSTATE::BLEND, g_strBSTag_Default)))
 		return E_FAIL;
 
 	return S_OK;

@@ -13,9 +13,9 @@ public:
 
 public:
 	HRESULT Initialize();
-	HRESULT Add_RasterizerState(const wstring_t& strRenderStateTag, const D3D11_RASTERIZER_DESC& Desc);	
-	HRESULT Add_DepthStencilState();
-	HRESULT Add_Blend();
+	HRESULT Add_RasterizerState(const wstring_t& strRenderStateTag, const D3D11_RASTERIZER_DESC& Desc);
+	HRESULT Add_DepthStencilState(const wstring_t& strRenderStateTag, const D3D11_DEPTH_STENCIL_DESC& Desc);
+	HRESULT Add_BlendState(const wstring_t& strRenderStateTag, const D3D11_BLEND_DESC& Desc);
 
 public:
 	HRESULT Bind_RenderState(RENDERSTATE eState, const wstring_t& strRenderStateTag);

@@ -64,6 +64,9 @@
     <Filter Include="02.GameObjects\Player\Effect">
       <UniqueIdentifier>{4feb7d41-03b7-4c95-ad74-0bef59c7250d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Sky">
+      <UniqueIdentifier>{354d49b0-ecc3-4068-a57a-b4eca2e0d51c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="public\MainApp.h">
@@ -117,6 +120,9 @@
     <ClInclude Include="Public\Weapon.h">
       <Filter>02.GameObjects\Player\Weapon</Filter>
     </ClInclude>
+    <ClInclude Include="Public\Sky.h">
+      <Filter>02.GameObjects\Sky</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Private\MainApp.cpp">
@@ -158,6 +164,9 @@
     <ClCompile Include="Private\Weapon.cpp">
       <Filter>02.GameObjects\Player\Weapon</Filter>
     </ClCompile>
+    <ClCompile Include="Private\Sky.cpp">
+      <Filter>02.GameObjects\Sky</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -173,11 +182,8 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_PosTex.hlsl">
-      <Filter>97.ShaderFiles\Pixel</Filter>
-    </FxCompile>
-    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_PosNorTex.hlsl">
-      <Filter>97.ShaderFiles\Pixel</Filter>
+    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_Mesh.hlsl">
+      <Filter>97.ShaderFiles\Vertex</Filter>
     </FxCompile>
     <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_PosNorTex.hlsl">
       <Filter>97.ShaderFiles\Vertex</Filter>
@@ -185,13 +191,22 @@
     <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_PosTex.hlsl">
       <Filter>97.ShaderFiles\Vertex</Filter>
     </FxCompile>
-    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_Mesh.hlsl">
+    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_AnimMesh.hlsl">
       <Filter>97.ShaderFiles\Vertex</Filter>
     </FxCompile>
     <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_Mesh.hlsl">
       <Filter>97.ShaderFiles\Pixel</Filter>
     </FxCompile>
-    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_AnimMesh.hlsl">
+    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_PosNorTex.hlsl">
+      <Filter>97.ShaderFiles\Pixel</Filter>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_PosTex.hlsl">
+      <Filter>97.ShaderFiles\Pixel</Filter>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_Cube.hlsl">
+      <Filter>97.ShaderFiles\Pixel</Filter>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_Cube.hlsl">
       <Filter>97.ShaderFiles\Vertex</Filter>
     </FxCompile>
   </ItemGroup>

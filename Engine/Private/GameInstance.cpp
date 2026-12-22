@@ -58,6 +58,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, _Out_ Co
     if (nullptr == m_pFont_Manager)
         return E_FAIL;
 
+    m_pRenderState = CRenderState::Create(pDevice, pContext);
+    if (nullptr == m_pRenderState)
+        return E_FAIL;
+
     return S_OK;
 }
 
@@ -272,11 +276,26 @@ void CGameInstance::Render_Font(const wstring_t& strFontTag, const wchar_t* pTex
     m_pFont_Manager->Render(strFontTag, pText, vPosition, vColor, fRotation, vOrigin, vScale);
 }
 
+#pragma endregion
+
+#pragma region RENDERSTATE
+HRESULT CGameInstance::Add_RasterizerState(const wstring_t& strRenderStateTag, const D3D11_RASTERIZER_DESC& Desc)
+{
+    return m_pRenderState->Add_RasterizerState(strRenderStateTag, Desc);
+}
+
+HRESULT CGameInstance::Bind_RenderState(RENDERSTATE eState, const wstring_t& strRenderStateTag)
+{
+    return m_pRenderState->Bind_RenderState(eState, strRenderStateTag);
+}
+
 
 #pragma endregion
 
 void CGameInstance::Release_Engine()
 {
+    m_pRenderState.reset();
+
     m_pFont_Manager.reset();
 
     m_pLight_Manager.reset();

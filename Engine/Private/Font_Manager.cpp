@@ -1,6 +1,8 @@
 #include "Font_Manager.h"
 #include "CustomFont.h"
 
+#include "GameInstance.h"
+
 CFont_Manager::CFont_Manager(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : m_pDevice { pDevice }
     , m_pContext { pContext }
@@ -28,6 +30,14 @@ void CFont_Manager::Render(const wstring_t& strFontTag, const wchar_t* pText, fv
         return;
 
     pFont->Render(pText, vPosition, vColor, fRotation, vOrigin, vScale);
+
+    if (FAILED(CGameInstance::Get().Bind_RenderState(RENDERSTATE::RASTERIZER, g_strRSTag_Default)))
+        return ;
+    if (FAILED(CGameInstance::Get().Bind_RenderState(RENDERSTATE::DEPTH_STENCIL, g_strDSSTag_Default)))
+        return;
+    if (FAILED(CGameInstance::Get().Bind_RenderState(RENDERSTATE::BLEND, g_strBSTag_Default)))
+        return;
+
 }
 
 shared_ptr<class CCustomFont> CFont_Manager::Find_Font(const wstring_t& strFontTag)

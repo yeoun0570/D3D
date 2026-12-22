@@ -139,8 +139,8 @@
     <Filter Include="01.Utility\11.RenderState">
       <UniqueIdentifier>{842eb922-8b9f-46ed-a48e-ce16cc4bef50}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Utility\11.RenderState\RenderState_Manager">
-      <UniqueIdentifier>{ab69250d-bd0f-4d9d-893a-55eb25314c7c}</UniqueIdentifier>
+    <Filter Include="01.Utility\04.Component\VIBuffer\Cube">
+      <UniqueIdentifier>{dcd1ebd4-8dec-4404-a4ac-21d4870639af}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -279,14 +279,17 @@
     <ClInclude Include="public\PartObject.h">
       <Filter>01.Utility\03.GameObject\ContainerObject\PartObject</Filter>
     </ClInclude>
-    <ClInclude Include="Public\CustomFont.h">
+    <ClInclude Include="public\CustomFont.h">
       <Filter>01.Utility\10.Fonts</Filter>
     </ClInclude>
-    <ClInclude Include="Public\RenderState.h">
+    <ClInclude Include="public\Font_Manager.h">
+      <Filter>01.Utility\10.Fonts\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="public\RenderState.h">
       <Filter>01.Utility\11.RenderState</Filter>
     </ClInclude>
-    <ClInclude Include="Public\Font_Manager.h">
-      <Filter>01.Utility\10.Fonts\Manager</Filter>
+    <ClInclude Include="Public\VIBuffer_Cube.h">
+      <Filter>01.Utility\04.Component\VIBuffer\Cube</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -404,14 +407,17 @@
     <ClCompile Include="private\PartObject.cpp">
       <Filter>01.Utility\03.GameObject\ContainerObject\PartObject</Filter>
     </ClCompile>
-    <ClCompile Include="Private\Font_Manager.cpp">
+    <ClCompile Include="private\CustomFont.cpp">
+      <Filter>01.Utility\10.Fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="private\Font_Manager.cpp">
       <Filter>01.Utility\10.Fonts\Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Private\RenderState.cpp">
+    <ClCompile Include="private\RenderState.cpp">
       <Filter>01.Utility\11.RenderState</Filter>
     </ClCompile>
-    <ClCompile Include="Private\CustomFont.cpp">
-      <Filter>01.Utility\10.Fonts</Filter>
+    <ClCompile Include="Private\VIBuffer_Cube.cpp">
+      <Filter>01.Utility\04.Component\VIBuffer\Cube</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
