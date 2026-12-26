@@ -6,6 +6,7 @@
 #include "Renderer.h"
 #include "Pipeline.h"
 #include "Transform.h"
+#include "Navigation.h"
 #include "RenderState.h"
 #include "PixelShader.h"
 #include "VertexShader.h"

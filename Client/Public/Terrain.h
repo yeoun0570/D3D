@@ -35,6 +35,7 @@ private:
 	shared_ptr<CTexture>			m_pTextureCom = { nullptr };
 	shared_ptr<CVIBuffer_Terrain>	m_pVIBufferCom = { nullptr };
 	shared_ptr<CShader>				m_pShaderCom[ETOUI(SHADER::END)] = { nullptr };
+	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
 
 
 private:

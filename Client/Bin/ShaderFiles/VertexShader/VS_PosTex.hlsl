@@ -42,6 +42,3 @@ Vertex_Out main_ortho(Vertex_In In)
     
     return Out;
 }
-
-/* SV_POSITION을 가진 데이터에 한해서 w나누기변환, 뷰포트변환. */
-/* 래스터라이즈과정을 수행해서 픽셀을 만든다. */
