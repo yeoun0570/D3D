@@ -33,6 +33,8 @@ void CTerrain::Priority_Update(f32_t fTimeDelta)
 
 void CTerrain::Update(f32_t fTimeDelta)
 {
+	m_pNavigationCom->Update(XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()));
+
 	__super::Update(fTimeDelta);
 
 
@@ -62,6 +64,12 @@ HRESULT CTerrain::Render()
 		return E_FAIL;
 
 
+#ifdef _DEBUG
+	m_pNavigationCom->Render();
+#endif
+
+
+
 	return S_OK;
 }
 
@@ -83,6 +91,10 @@ HRESULT CTerrain::Ready_Components()
 		TEXT("Com_PS"), m_pShaderCom[ETOUI(SHADER::PIXEL)])))
 		return E_FAIL;
 
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::GAMEPLAY), TEXT("Prototype_Component_Navigation"),
+		TEXT("Com_Navigation"), m_pNavigationCom)))
+		return E_FAIL;
+
 	return S_OK;
 }
 
@@ -102,7 +114,6 @@ HRESULT CTerrain::Bind_Shader_Resources()
 
 	if (FAILED(m_pVIBufferCom->Begin()))
 		return E_FAIL;
-
 
 
 	return S_OK;

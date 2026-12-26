@@ -23,6 +23,7 @@ private:
 
 private:
 	HRESULT Start_Level(LEVEL eStartLevel);
+	HRESULT Ready_Gara();
 	HRESULT Ready_Statics();
 	HRESULT Ready_Fonts();
 

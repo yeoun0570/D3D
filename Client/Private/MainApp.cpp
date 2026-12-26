@@ -27,6 +27,9 @@ HRESULT CMainApp::Initialize()
     if (FAILED(CGameInstance::Get().Initialize_Engine(EngineDesc, m_pDevice, m_pContext)))
         return E_FAIL;
 
+    if (FAILED(Ready_Gara()))
+        return E_FAIL;
+
     if (FAILED(Ready_Fonts()))
         return E_FAIL;
 
@@ -68,6 +71,40 @@ HRESULT CMainApp::Start_Level(LEVEL eStartLevel)
     if (FAILED(CGameInstance::Get().Change_Level(ETOUI(LEVEL::LOADING),
         CLevel_Loading::Create(m_pDevice, m_pContext, eStartLevel))))
         return E_FAIL;
+
+    return S_OK;
+}
+
+HRESULT CMainApp::Ready_Gara()
+{
+    DWORD           dwByte = {};
+    HANDLE          hFile = CreateFile(TEXT("Bin/DataFiles/Navigation.dat"), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+    if (0 == hFile)
+        return E_FAIL;
+
+    float3_t        vPoints[3] = {};
+
+    vPoints[0] = float3_t(0.f, 0.f, 10.f);
+    vPoints[1] = float3_t(10.f, 0.f, 0.f);
+    vPoints[2] = float3_t(0.f, 0.f, 0.f);
+    WriteFile(hFile, vPoints, sizeof float3_t * 3, &dwByte, nullptr);
+
+    vPoints[0] = float3_t(0.f, 0.f, 10.f);
+    vPoints[1] = float3_t(10.f, 0.f, 10.f);
+    vPoints[2] = float3_t(10.f, 0.f, 0.f);
+    WriteFile(hFile, vPoints, sizeof float3_t * 3, &dwByte, nullptr);
+
+    vPoints[0] = float3_t(0.f, 0.f, 20.f);
+    vPoints[1] = float3_t(10.f, 0.f, 10.f);
+    vPoints[2] = float3_t(0.f, 0.f, 10.f);
+    WriteFile(hFile, vPoints, sizeof float3_t * 3, &dwByte, nullptr);
+
+    vPoints[0] = float3_t(10.f, 0.f, 10.f);
+    vPoints[1] = float3_t(20.f, 0.f, 0.f);
+    vPoints[2] = float3_t(10.f, 0.f, 0.f);
+    WriteFile(hFile, vPoints, sizeof float3_t * 3, &dwByte, nullptr);
+
+    CloseHandle(hFile);
 
     return S_OK;
 }

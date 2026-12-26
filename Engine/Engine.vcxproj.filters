@@ -142,6 +142,27 @@
     <Filter Include="01.Utility\04.Component\VIBuffer\Cube">
       <UniqueIdentifier>{dcd1ebd4-8dec-4404-a4ac-21d4870639af}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Utility\04.Component\Navigation">
+      <UniqueIdentifier>{3d3529ef-4bec-4eeb-9191-01bb8b9707b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\04.Component\Navigation\Cell">
+      <UniqueIdentifier>{7abd2282-6826-48fe-8988-f48ef90068af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\04.Component\VIBuffer\Cell">
+      <UniqueIdentifier>{c95c4e98-42f5-4198-99c4-7ae4511c87cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="98.SHaderFiles">
+      <UniqueIdentifier>{6ac6d3d9-ebb6-461f-a732-c6478913b4c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="98.SHaderFiles\Include">
+      <UniqueIdentifier>{f3a4cb5b-d170-4c04-8b42-f6e6dffdefd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="98.SHaderFiles\Vertex">
+      <UniqueIdentifier>{8e77aa13-f22a-47fa-ac88-4f45a809755d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="98.SHaderFiles\Pixel">
+      <UniqueIdentifier>{f517d865-db08-400b-af94-c19c127c4bda}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Public\Engine_Defines.h">
@@ -291,6 +312,15 @@
     <ClInclude Include="Public\VIBuffer_Cube.h">
       <Filter>01.Utility\04.Component\VIBuffer\Cube</Filter>
     </ClInclude>
+    <ClInclude Include="Public\Navigation.h">
+      <Filter>01.Utility\04.Component\Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\Cell.h">
+      <Filter>01.Utility\04.Component\Navigation\Cell</Filter>
+    </ClInclude>
+    <ClInclude Include="Public\VIBuffer_Cell.h">
+      <Filter>01.Utility\04.Component\VIBuffer\Cell</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Private\Timer_Manager.cpp">
@@ -419,9 +449,30 @@
     <ClCompile Include="Private\VIBuffer_Cube.cpp">
       <Filter>01.Utility\04.Component\VIBuffer\Cube</Filter>
     </ClCompile>
+    <ClCompile Include="Private\Navigation.cpp">
+      <Filter>01.Utility\04.Component\Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\Cell.cpp">
+      <Filter>01.Utility\04.Component\Navigation\Cell</Filter>
+    </ClCompile>
+    <ClCompile Include="Private\VIBuffer_Cell.cpp">
+      <Filter>01.Utility\04.Component\VIBuffer\Cell</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\EngineSDK\hlsl\Engine_VertexShader_Defines.hlsli" />
-    <None Include="..\EngineSDK\hlsl\Engine_PixelShader_Defines.hlsli" />
+    <None Include="..\EngineSDK\hlsl\Engine_VertexShader_Defines.hlsli">
+      <Filter>98.SHaderFiles\Include</Filter>
+    </None>
+    <None Include="..\EngineSDK\hlsl\Engine_PixelShader_Defines.hlsli">
+      <Filter>98.SHaderFiles\Include</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_Cell.hlsl">
+      <Filter>98.SHaderFiles\Pixel</Filter>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_Cell.hlsl">
+      <Filter>98.SHaderFiles\Vertex</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

@@ -148,6 +148,7 @@
     <ClInclude Include="Public\Animation.h" />
     <ClInclude Include="Public\Bone.h" />
     <ClInclude Include="Public\Camera.h" />
+    <ClInclude Include="Public\Cell.h" />
     <ClInclude Include="Public\Channel.h" />
     <ClInclude Include="public\Component.h" />
     <ClInclude Include="public\ConstantBuffer.h" />
@@ -173,6 +174,7 @@
     <ClInclude Include="Public\Material.h" />
     <ClInclude Include="Public\Mesh.h" />
     <ClInclude Include="Public\Model.h" />
+    <ClInclude Include="Public\Navigation.h" />
     <ClInclude Include="Public\Object_Manager.h" />
     <ClInclude Include="Public\PartObject.h" />
     <ClInclude Include="public\Pipeline.h" />
@@ -191,6 +193,7 @@
     <ClInclude Include="Public\UIObject.h" />
     <ClInclude Include="public\VertexShader.h" />
     <ClInclude Include="public\VIBuffer.h" />
+    <ClInclude Include="Public\VIBuffer_Cell.h" />
     <ClInclude Include="Public\VIBuffer_Cube.h" />
     <ClInclude Include="Public\VIBuffer_Rect.h" />
     <ClInclude Include="Public\VIBuffer_Terrain.h" />
@@ -199,6 +202,7 @@
     <ClCompile Include="Private\Animation.cpp" />
     <ClCompile Include="Private\Bone.cpp" />
     <ClCompile Include="Private\Camera.cpp" />
+    <ClCompile Include="Private\Cell.cpp" />
     <ClCompile Include="Private\Channel.cpp" />
     <ClCompile Include="Private\Component.cpp" />
     <ClCompile Include="private\ConstantBuffer.cpp" />
@@ -217,6 +221,7 @@
     <ClCompile Include="Private\Material.cpp" />
     <ClCompile Include="Private\Mesh.cpp" />
     <ClCompile Include="Private\Model.cpp" />
+    <ClCompile Include="Private\Navigation.cpp" />
     <ClCompile Include="Private\Object_Manager.cpp" />
     <ClCompile Include="Private\PartObject.cpp" />
     <ClCompile Include="private\Pipeline.cpp" />
@@ -235,6 +240,7 @@
     <ClCompile Include="Private\UIObject.cpp" />
     <ClCompile Include="private\VertexShader.cpp" />
     <ClCompile Include="private\VIBuffer.cpp" />
+    <ClCompile Include="Private\VIBuffer_Cell.cpp" />
     <ClCompile Include="Private\VIBuffer_Cube.cpp" />
     <ClCompile Include="Private\VIBuffer_Rect.cpp" />
     <ClCompile Include="Private\VIBuffer_Terrain.cpp" />
@@ -242,6 +248,20 @@
   <ItemGroup>
     <None Include="..\EngineSDK\hlsl\Engine_PixelShader_Defines.hlsli" />
     <None Include="..\EngineSDK\hlsl\Engine_VertexShader_Defines.hlsli" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Bin\ShaderFiles\PixelShader\PS_Cell.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="Bin\ShaderFiles\VertexShader\VS_Cell.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
